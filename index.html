@@ -362,7 +362,10 @@ function env(node,at,dur,vol){const g=ac.createGain();g.gain.setValueAtTime(.001
 function tone(f,to,at,dur,vol,type){const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,at);o.frequency.linearRampToValueAtTime(to,at+dur);env(o,at,dur,vol)}
 function noise(at,dur,vol,f){const b=ac.createBuffer(1,ac.sampleRate*dur,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),q=ac.createBiquadFilter();s.buffer=b;q.type='bandpass';q.frequency.value=f;q.Q.value=.7;s.connect(q);const g=ac.createGain();g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(vol,at+Math.min(.3,dur/4));g.gain.exponentialRampToValueAtTime(.001,at+dur);q.connect(g);g.connect(out);s.start(at)}
 function whistle(){if(!audio())return;const t=ac.currentTime;[0,.3].forEach(x=>{tone(2900,2900,t+x,.25,.5,'square');tone(3000,3000,t+x,.25,.3,'square')})}
-function cheer(){if(!audio())return;const t=ac.currentTime;noise(t,7,1.6,1100);noise(t+.2,6,.9,2200);chant(t+2.5);drums(t+2.5);[233,294,349].forEach(f=>tone(f,f,t,1.2,.35,'sawtooth'));for(let i=0;i<8;i++)noise(t+1+i*.22,.09,1.4,1800);
+const goalAudio=new Audio('goal.mp3');goalAudio.preload='auto';
+function cheer(){if(!audio())return;const t=ac.currentTime;
+ try{goalAudio.currentTime=0;goalAudio.volume=1;goalAudio.play().catch(()=>{})}catch(e){}
+ chant(t+4.5);drums(t+4.5);
  try{const u=new SpeechSynthesisUtterance('قوووووول');u.lang='ar-SA';u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function aww(){if(!audio())return;const t=ac.currentTime;
  noise(t,3.2,.8,420);noise(t+.3,2.8,.5,640);
