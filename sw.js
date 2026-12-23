@@ -1,4 +1,4 @@
-const CACHE='douri-v4';
+const CACHE='douri-v5';
 const FILES=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./goal.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(
  caches.open(CACHE).then(c=>Promise.allSettled(FILES.map(f=>c.add(f))))

@@ -364,9 +364,7 @@ function noise(at,dur,vol,f){const b=ac.createBuffer(1,ac.sampleRate*dur,ac.samp
 function whistle(){if(!audio())return;const t=ac.currentTime;[0,.3].forEach(x=>{tone(2900,2900,t+x,.25,.5,'square');tone(3000,3000,t+x,.25,.3,'square')})}
 const goalAudio=new Audio('goal.mp3');goalAudio.preload='auto';
 function cheer(){if(!audio())return;const t=ac.currentTime;
- try{goalAudio.currentTime=0;goalAudio.volume=1;goalAudio.play().catch(()=>{})}catch(e){}
- chant(t+4.5);drums(t+4.5);
- try{const u=new SpeechSynthesisUtterance('قوووووول');u.lang='ar-SA';u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+ try{goalAudio.currentTime=0;goalAudio.volume=1;goalAudio.play().catch(()=>{})}catch(e){}}
 function aww(){if(!audio())return;const t=ac.currentTime;
  noise(t,3.2,.8,420);noise(t+.3,2.8,.5,640);
  [466,440,415].forEach((f,i)=>{tone(f,f*.94,t+i*.48,.46,.42,'sawtooth');tone(f/2,f*.47,t+i*.48,.46,.3,'square')});
